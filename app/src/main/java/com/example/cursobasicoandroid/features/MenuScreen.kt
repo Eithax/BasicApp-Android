@@ -1,10 +1,13 @@
 package com.example.cursobasicoandroid.features
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
@@ -19,6 +22,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.cursobasicoandroid.ui.theme.BackgroundApp
+import com.example.cursobasicoandroid.ui.theme.SecondaryText
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -49,25 +53,52 @@ fun MenuScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(top = 18.dp)
+                .padding(24.dp)
                 .padding(paddingValues),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Button(onClick = { onImcSelected() }) {
-                Text("IMC Calculator")
-            }
+            Spacer(Modifier.height(30.dp))
+
+            AppButton(
+                onClick = { onImcSelected() },
+                buttonText = "IMC Calculator"
+            )
 
             Spacer(Modifier.height(24.dp))
 
-            Button(onClick = { onSettingsSelected() }) {
-                Text("Settings")
-            }
+            AppButton(
+                onClick = { onSettingsSelected() },
+                buttonText = "Settings"
+            )
 
             Spacer(Modifier.height(24.dp))
 
-            Button(onClick = { onPokedexSelected() }) {
-                Text("Pokédex")
-            }
+            AppButton(
+                onClick = { onPokedexSelected() },
+                buttonText = "Pokédex"
+            )
+
+            Spacer(modifier = Modifier.weight(1f))
+            Text(
+                "Made by Eithax",
+                color = SecondaryText
+            )
         }
+    }
+}
+
+@Composable
+fun AppButton(
+    onClick: () -> Unit,
+    buttonText: String
+) {
+    Button(
+        onClick = onClick,
+        shape = RoundedCornerShape(16.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(56.dp)
+    ) {
+        Text(buttonText, fontSize = 20.sp, fontWeight = FontWeight.Medium)
     }
 }
