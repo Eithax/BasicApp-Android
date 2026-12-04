@@ -19,13 +19,17 @@ import androidx.compose.ui.unit.dp
 @Composable
 fun MenuScreen(
     onImcSelected: () -> Unit,
-    onSettingsSelected: () -> Unit
+    onSettingsSelected: () -> Unit,
+    onPokedexSelected: () -> Unit
     ) {
-    Scaffold(Modifier.fillMaxSize(), topBar = {
-        TopAppBar(title = {
-            Text("Eithax App")
-        })
-    }){ paddingValues ->
+    Scaffold(
+        Modifier.fillMaxSize(),
+        topBar = {
+            TopAppBar(title = {
+                Text("Eithax App")
+            })
+        }
+    ){ paddingValues ->
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -41,6 +45,12 @@ fun MenuScreen(
 
             Button(onClick = { onSettingsSelected() }) {
                 Text("Settings")
+            }
+
+            Spacer(Modifier.height(24.dp))
+
+            Button(onClick = { onPokedexSelected() }) {
+                Text("Pokédex")
             }
         }
     }

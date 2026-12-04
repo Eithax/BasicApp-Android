@@ -14,3 +14,9 @@ data class IMCResult (val result: Float): NavKey
 
 @Serializable
 data object Settings: NavKey
+
+@Serializable
+data object Pokedex: NavKey
+
+@Serializable
+data class PokemonDetail (val id: Int): NavKey

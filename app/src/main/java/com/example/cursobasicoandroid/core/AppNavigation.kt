@@ -5,8 +5,10 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import com.example.cursobasicoandroid.features.MenuScreen
+import com.example.cursobasicoandroid.features.pokemon.PokemonScreen
 import com.example.cursobasicoandroid.features.imc.ImcResultScreen
 import com.example.cursobasicoandroid.features.imc.ImcScreen
+import com.example.cursobasicoandroid.features.pokemon.PokemonDetailScreen
 import com.example.cursobasicoandroid.features.settings.SettingsScreen
 
 @Composable
@@ -18,7 +20,8 @@ fun AppNavigation() {
         entry<Menu> {
             MenuScreen(
                 onImcSelected = {backStack.add(IMC)},
-                onSettingsSelected = {backStack.add(Settings)}
+                onSettingsSelected = {backStack.add(Settings)},
+                onPokedexSelected = {backStack.add(Pokedex)}
             )
         }
 
@@ -35,7 +38,21 @@ fun AppNavigation() {
 
         entry<Settings> {
             SettingsScreen( onBackSelected = {
-                backStack.removeLastOrNull()}
+                backStack.removeLastOrNull()
+            })
+        }
+
+        entry<Pokedex> {
+            PokemonScreen(
+                onBackSelected = { backStack.removeLastOrNull() },
+                onDetailSelected = { backStack.add(PokemonDetail(it)) }
+            )
+        }
+
+        entry<PokemonDetail> { data ->
+            PokemonDetailScreen(
+                onBackSelected = { backStack.removeLastOrNull() },
+                id = data.id
             )
         }
     })
